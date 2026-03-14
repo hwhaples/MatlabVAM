@@ -43,8 +43,8 @@ classdef OSMOOptimizer < TomographicOptimizer
                 target_image  (:,:) double
                 num_angles    (1,1) double
                 iterations    (1,1) double
-                options.dose_high              (1,1) double  = 0.8
-                options.dose_low               (1,1) double  = 0.6
+                options.dose_high              (1,1) double  = 0.8 %0.8
+                options.dose_low               (1,1) double  = 0.6 %0.6
                 options.alpha                  (1,1) double  = 0.1
                 options.beta                   (1,1) double  = 0.3
                 options.padding_factor         (1,1) double  = 0.2
@@ -166,7 +166,7 @@ classdef OSMOOptimizer < TomographicOptimizer
         end
     end
 
-    methods (Access = private)
+    methods (Access = protected)
         function filtered = filter_model_high_pass(~, model)
             % filter_model_high_pass  Ram-Lak pre-sharpening in frequency domain.
             [n, m] = size(model);
